@@ -56,6 +56,46 @@
                         </button>
                     </div>
     </form>
+
+    @if (ViewBag.Summary != null)
+{
+    <div class="card shadow-sm mt-4">
+        <div class="card-body">
+            <h4 class="card-title">Meeting Summary</h4>
+
+            <p>@ViewBag.Summary</p>
+
+            <hr />
+
+            <h4>Action Items</h4>
+
+            @if (ViewBag.ActionItems != null)
+            {
+                foreach (var item in ViewBag.ActionItems)
+                {
+                    <div class="border rounded p-3 mb-3">
+                        <h6>@item.Description</h6>
+
+                        <p class="mb-1">
+                            <strong>Owner:</strong>
+                            @(item.Owner ?? "Not specified")
+                        </p>
+
+                        <p class="mb-1">
+                            <strong>Due Date:</strong>
+                            @(item.DueDate ?? "Not specified")
+                        </p>
+
+                        <p class="mb-0">
+                            <strong>Priority:</strong>
+                            @item.Priority
+                        </p>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+}
                 </div>
             </div>
         </div>
