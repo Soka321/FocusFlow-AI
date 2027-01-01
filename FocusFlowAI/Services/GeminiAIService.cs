@@ -95,7 +95,7 @@ var prompt = $$"""
 
         using var request = new HttpRequestMessage(
             HttpMethod.Post,
-            "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent");
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent");
 
         request.Headers.Add("x-goog-api-key", _apiKey);
 

@@ -67,6 +67,49 @@
 
             <hr />
 
+            @if (ViewBag.SavedActionItems != null)
+{
+    <div class="card shadow-sm mt-4">
+        <div class="card-body">
+            <h4 class="card-title mb-3">Saved Action Items</h4>
+
+            @if (ViewBag.SavedActionItems.Count > 0)
+            {
+                foreach (var item in ViewBag.SavedActionItems)
+                {
+                    <div class="border rounded p-3 mb-3">
+                        <h6>@item.Description</h6>
+
+                        <p>
+                            <strong>Owner:</strong>
+                            @(item.Owner ?? "Not specified")
+                        </p>
+
+                        <p>
+                            <strong>Due Date:</strong>
+                            @(item.DueDate ?? "Not specified")
+                        </p>
+
+                        <p>
+                            <strong>Priority:</strong>
+                            @item.Priority
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            @(item.IsCompleted ? "Completed" : "Pending")
+                        </p>
+                    </div>
+                }
+            }
+            else
+            {
+                <p>No saved action items yet.</p>
+            }
+        </div>
+    </div>
+}
+
             <h4>Action Items</h4>
 
             @if (ViewBag.ActionItems != null)
@@ -110,17 +153,17 @@
 
                     <div class="d-flex justify-content-between mb-3">
                         <span>Total tasks</span>
-                        <strong>0</strong>
+                        <strong>@(ViewBag.TotalTasks ?? 0)</strong>
                     </div>
 
                     <div class="d-flex justify-content-between mb-3">
                         <span>Completed</span>
-                        <strong>0</strong>
+                        <strong>@(ViewBag.CompletedTasks ?? 0)</strong>
                     </div>
 
                     <div class="d-flex justify-content-between">
                         <span>Pending</span>
-                        <strong>0</strong>
+                        <strong>@(ViewBag.PendingTasks ?? 0)</strong>
                     </div>
                 </div>
             </div>
